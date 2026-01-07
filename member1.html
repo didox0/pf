@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Traffic Management System | DAA Project</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0f172a;
+  --panel:#020617;
+  --accent:#38bdf8;
+  --accent2:#22d3ee;
+  --text:#e5e7eb;
+  --muted:#94a3b8;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(180deg,#020617,#0f172a);
+  color:var(--text);
+}
+
+.container{
+  max-width:1300px;
+  margin:auto;
+  padding:40px 20px 80px;
+}
+
+/* NAV */
+nav{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#020617ee;
+  padding:15px;
+  border-bottom:1px solid #1e293b;
+}
+nav ul{
+  display:flex;
+  justify-content:center;
+  gap:28px;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+nav a{
+  color:#cfeeff;
+  text-decoration:none;
+  font-weight:600;
+}
+nav a:hover{color:var(--accent);}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:60px 20px;
+}
+.hero h1{
+  font-size:44px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.hero p{
+  max-width:900px;
+  margin:auto;
+  color:var(--muted);
+  font-size:18px;
+}
+
+/* SECTIONS */
+.section{
+  background:var(--panel);
+  border-radius:20px;
+  padding:30px;
+  margin-bottom:40px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.6);
+}
+.section h2{
+  color:var(--accent);
+  margin-bottom:12px;
+}
+.section p,li{
+  color:#d1d5db;
+  line-height:1.8;
+  font-size:15px;
+}
+
+/* FLOWCHART */
+.flowchart{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:20px;
+  margin-top:30px;
+}
+.fc-box{
+  background:#020617;
+  border:2px solid var(--accent);
+  border-radius:16px;
+  padding:16px 26px;
+  min-width:300px;
+  text-align:center;
+  font-weight:600;
+}
+.fc-decision{
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.fc-arrow{
+  font-size:28px;
+  color:var(--accent2);
+}
+.fc-row{
+  display:flex;
+  gap:50px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+/* CARDS */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+}
+.card{
+  background:#020617;
+  border-radius:18px;
+  padding:22px;
+  border:1px solid #1e293b;
+}
+.card h3{color:var(--accent2);}
+
+/* TABLE */
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:20px;
+}
+th,td{
+  border:1px solid #334155;
+  padding:12px;
+}
+th{
+  background:#020617;
+  color:var(--accent);
+}
+td{background:#020617bb;}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  color:#94a3b8;
+  margin-top:60px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<ul>
+<li><a href="#intro">Introduction</a></li>
+<li><a href="#scenario">Scenario</a></li>
+<li><a href="#architecture">Architecture</a></li>
+<li><a href="#algorithms">Algorithms</a></li>
+<li><a href="#analysis">Analysis</a></li>
+</ul>
+</nav>
+
+<div class="container">
+
+<!-- HERO -->
+<div class="hero" id="intro">
+<h1>Smart Traffic Management System</h1>
+<p>
+A complete <b>Data Structures & Algorithms (DAA)</b> based urban traffic solution  
+designed to reduce congestion, improve emergency response and enable smart cities.
+</p>
+</div>
+
+<!-- SCENARIO -->
+<div class="section" id="scenario">
+<h2>1. Real-World Traffic Scenario</h2>
+
+<p>
+Modern cities face severe traffic congestion due to population growth, limited road
+capacity, increasing private vehicles and unpredictable incidents such as accidents.
+Traditional fixed-time traffic signals are inefficient because they do not adapt to
+real-time traffic conditions.
+</p>
+
+<p>
+Our <b>Smart Traffic Management System</b> solves this by continuously collecting
+traffic data from sensors and cameras and applying <b>DAA concepts</b> to make
+intelligent decisions in real time.
+</p>
+
+<ul>
+<li>Traffic signals adapt dynamically based on queue length</li>
+<li>Emergency vehicles receive priority green corridors</li>
+<li>Accidents trigger automatic rerouting</li>
+<li>Public transport is prioritized to reduce pollution</li>
+</ul>
+</div>
+
+<!-- ARCHITECTURE -->
+<div class="section" id="architecture">
+<h2>2. System Architecture – Visual Flowchart</h2>
+
+<p>
+The following flowchart shows how the system internally works using
+graphs, queues, heaps and greedy algorithms.
+</p>
+
+<div class="flowchart">
+
+<div class="fc-box">START SYSTEM</div>
+<div class="fc-arrow">↓</div>
+
+<div class="fc-box">
+Collect Real-Time Traffic Data<br>
+(Sensors • Cameras • IoT)
+</div>
+
+<div class="fc-arrow">↓</div>
+
+<div class="fc-box">
+Store Data using DAA<br>
+Arrays • Hash Tables • Queues
+</div>
+
+<div class="fc-arrow">↓</div>
+
+<div class="fc-decision fc-box">
+Emergency Vehicle Detected?
+</div>
+
+<div class="fc-arrow">↓</div>
+
+<div class="fc-row">
+<div class="fc-box">
+YES<br><br>
+Dijkstra’s Algorithm<br>
+Shortest Path<br>
+Green Corridor
+</div>
+
+<div class="fc-box">
+NO<br><br>
+Greedy Algorithm<br>
+Dynamic Signal Timing
+</div>
+</div>
+
+<div class="fc-arrow">↓</div>
+
+<div class="fc-decision fc-box">
+Accident or Heavy Congestion?
+</div>
+
+<div class="fc-arrow">↓</div>
+
+<div class="fc-row">
+<div class="fc-box">
+YES<br><br>
+Graph Update<br>
+BFS Rerouting
+</div>
+
+<div class="fc-box">
+NO<br><br>
+Normal Flow<br>
+Priority Queue for Buses
+</div>
+</div>
+
+<div class="fc-arrow">↓</div>
+
+<div class="fc-box">
+Update Traffic State<br>
+Heaps • Hashing • Lookup Tables
+</div>
+
+<div class="fc-arrow">↓</div>
+
+<div class="fc-box">
+SYSTEM RUNS CONTINUOUSLY
+</div>
+
+</div>
+</div>
+
+<!-- ALGORITHMS -->
+<div class="section" id="algorithms">
+<h2>3. Algorithms & Data Structures Used</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>🚦 Adaptive Signals</h3>
+<ul>
+<li>Queue for vehicles</li>
+<li>Greedy algorithm for green time</li>
+<li>O(n) per cycle</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>🚑 Emergency Routing</h3>
+<ul>
+<li>Graph representation</li>
+<li>Dijkstra’s shortest path</li>
+<li>O(E log V)</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>⛔ Accident Handling</h3>
+<ul>
+<li>Remove edge from graph</li>
+<li>BFS for alternate route</li>
+<li>O(V + E)</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>🚌 Public Transport</h3>
+<ul>
+<li>Priority Queue</li>
+<li>Heap based scheduling</li>
+<li>O(log n)</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>📊 Monitoring</h3>
+<ul>
+<li>Hash tables</li>
+<li>O(1) congestion lookup</li>
+</ul>
+</div>
+
+</div>
+</div>
+
+<!-- ANALYSIS -->
+<div class="section" id="analysis">
+<h2>4. Complexity Analysis</h2>
+
+<table>
+<tr>
+<th>Operation</th>
+<th>Algorithm</th>
+<th>Time Complexity</th>
+</tr>
+<tr>
+<td>Signal Scheduling</td>
+<td>Greedy</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Emergency Routing</td>
+<td>Dijkstra</td>
+<td>O(E log V)</td>
+</tr>
+<tr>
+<td>Accident Rerouting</td>
+<td>BFS</td>
+<td>O(V + E)</td>
+</tr>
+<tr>
+<td>Bus Priority</td>
+<td>Heap</td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td>Congestion Check</td>
+<td>Hashing</td>
+<td>O(1)</td>
+</tr>
+</table>
+</div>
+
+<!-- CONCLUSION -->
+<div class="section">
+<h2>5. Conclusion</h2>
+
+<p>
+This Smart Traffic Management System demonstrates how <b>DAA concepts</b>
+can be applied to solve real-world urban problems.
+By integrating graphs, queues, heaps, greedy algorithms and hashing,
+the system ensures faster emergency response, reduced congestion,
+efficient routing and sustainable city development.
+</p>
+</div>
+
+<footer>
+© 2025 Smart Traffic Management System | DAA Project
+</footer>
+
+</div>
+</body>
+</html>
